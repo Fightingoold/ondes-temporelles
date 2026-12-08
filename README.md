@@ -1,43 +1,33 @@
 # Ondes Temporelles
 
-Webradio interactive permettant de voyager à travers les décennies musicales (des années 1920 à aujourd'hui) avec lecture audio persistante, filtrage multi-critères et espace membre.
+Webradio interactive permettant de voyager à travers les décennies musicales (des années 1920 aux années 2020), avec changement dynamique d'ambiance sonore et visuelle, gestion de comptes utilisateurs et espace de commentaires par station.
 
-> **Démo en ligne :** [Tester l'application sur mon portfolio](https://simonvialelle.fr)
+![Accueil et lecteur Ondes Temporelles](docs/screenshots/accueil.png)
 
----
+## Aperçu de l'interface
 
-### Fonctionnalités principales
+|               Page Concept               |          Espace Connexion / Membre           |
+| :--------------------------------------: | :------------------------------------------: |
+| ![Concept](docs/screenshots/concept.png) | ![Connexion](docs/screenshots/connexion.png) |
 
-- **Exploration chronologique :** Navigation fluide entre 11 décennies (1920–2020) avec changement dynamique d'ambiance visuelle.
-- **Lecteur audio persistant :** Architecture modulaire JavaScript maintenant la lecture et le filtrage sans rechargement brutal.
-- **Espace membre sécurisé :** Inscription avec validation stricte, confirmation par e-mail (PHPMailer / SMTP), authentification PDO et gestion du profil.
-- **Interactions sociales :** Système de favoris (`LIKE_RADIO`) et d'espace commentaires par station.
+## Fonctionnalités
 
----
+- **Navigation par décennie (1920–2020)** : chargement asynchrone des radios et bascule dynamique de l'identité graphique (fonds, typographies, visuels) sans rechargement de page.
+- **Lecteur audio continu** : contrôle du flux radio en direct avec gestion des états de lecture en JavaScript modulaire.
+- **Espace membre** : inscription, connexion, personnalisation de photo de profil et suppression de compte.
+- **Interaction communautaire** : publication et suppression de commentaires associés aux radios.
 
-### Architecture & Base de données
+## Stack technique
 
-L'application repose sur une architecture **PHP 8 / PDO** couplée à une base relationnelle **MySQL / MariaDB** et une interface **Tailwind CSS** + **JavaScript ES6 modulaires** :
+- **Back-end** : PHP 8.3 (POO, namespaces, PDO avec requêtes préparées), PHPMailer
+- **Base de données** : MariaDB 11 / MySQL
+- **Front-end** : HTML5, CSS3, JavaScript ES6 modulaire (`fetch` / AJAX)
+- **Environnement** : Docker & Docker Compose (Apache + MariaDB)
 
-- **`EPOQUE` & `RADIO` :** Relation _Many-to-Many_ via la table associative `APPARTENIR` permettant d'associer une même webradio à plusieurs décennies.
-- **`USER`, `LIKE_RADIO` & `COMMENTAIRE` :** Gestion des interactions utilisateurs avec contraintes d'intégrité référentielle (`ON DELETE CASCADE`).
+## Démarrage rapide avec Docker
 
-![Modèle Conceptuel de Données](docs/modele-BDD.png)
-
----
-
-### Stack technique
-
-- **Back-end :** PHP 8 (POO, PDO, Sessions), PHPMailer
-- **Base de données :** MySQL / MariaDB
-- **Front-end :** HTML5, Tailwind CSS, JavaScript (Modules ES6)
-
----
-
-### Installation en local
-
-1. **Cloner le dépôt**
-   ```bash
-   git clone [https://github.com/Fightingoold/ondes-temporelles.git](https://github.com/Fightingoold/ondes-temporelles.git)
-   cd ondes-temporelles
-   ```
+```bash
+git clone [https://github.com/Fightingoold/ondes-temporelles.git](https://github.com/Fightingoold/ondes-temporelles.git)
+cd ondes-temporelles
+docker compose up -d --build
+```
