@@ -1,0 +1,32 @@
+services:
+  web:
+    build: .
+    container_name: ondes_temporelles_web
+    ports:
+      - "8000:80"
+    volumes:
+      - .:/var/www/html
+      - ./param.docker.inc.php:/var/www/html/param.inc.php:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mariadb:11
+    container_name: ondes_temporelles_db
+    environment:
+      MARIADB_ROOT_PASSWORD: root_password
+      MARIADB_DATABASE: ondes_temporelles
+      MARIADB_USER: ondes_user
+      MARIADB_PASSWORD: ondes_pass
+    volumes:
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - mariadb_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mariadb_data:

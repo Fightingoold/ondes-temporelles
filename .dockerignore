@@ -1,0 +1,6 @@
+.git
+.gitignore
+node_modules
+param.inc.php
+README.md
+docs
