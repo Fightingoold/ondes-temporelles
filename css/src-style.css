@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --font-radio: "Inter", sans-serif;
+}
+@source "../**/*.php";
+@source "../js/**/*.js";
+
+@font-face {
+    font-family: 'Inter';
+    src: url('../fonts/Inter.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+input[type='range'] {
+    -webkit-appearance: none; appearance: none; height: 8px; border-radius: 10px; background: rgba(255, 255, 255, 0.1); outline: none; cursor: pointer; padding: 0; margin: 0;
+}
+input[type='range']::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; width: 24px; height: 24px; border-radius: 50%; background: #f97316; 
+    margin-top: -5px;
+    box-shadow: 0 0 10px rgba(249, 115, 22, 0.6); transition: transform 0.15s;
+}
+input[type='range']::-moz-range-thumb {
+    width: 24px; height: 24px; border: none; border-radius: 50%; background: #f97316; box-shadow: 0 0 10px rgba(249, 115, 22, 0.6);
+}
+
+@media (min-width: 768px) {
+    input[type='range'] { height: 6px; }
+    input[type='range']::-webkit-slider-thumb { 
+        width: 18px; height: 18px; 
+        margin-top: -4px; 
+    }
+    input[type='range']::-moz-range-thumb { width: 18px; height: 18px; }
+    input[type='range']::-webkit-slider-thumb:hover { transform: scale(1.2); }
+}
+
+.text-glow { text-shadow: 0 0 30px rgba(249, 115, 22, 0.5); }
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(4px);
+}

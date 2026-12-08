@@ -1,0 +1,11 @@
+param.inc.php
+.env
+node_modules/
+vendor/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.sixth/
+img/avatars/*
+!img/avatars/default.webp
